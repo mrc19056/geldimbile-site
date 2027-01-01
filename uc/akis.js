@@ -16,7 +16,7 @@ const P = [...document.querySelectorAll('.yolculuk')].map(el => ({ el, yer: el.q
 const podyum = document.querySelector('.podyum'), resim = podyum?.querySelector('img');
 if (podyum) P.push({ el: podyum, yer: podyum, ad: 'garaj', garaj: true, p: 0, t: 0, yakin: 0, aci: 0, hiz: 0, gel: 1 });
 
-let etkin = null, istek = 0, son = 0, kipir = -1e9, olcek = 1, sayac = 0, toplam = 0, yavas = 0, koptu = false;
+let etkin = null, istek = 0, son = 0, kipir = -1e9, olcek = 1, sayac = 0, toplam = 0, yavas = 0, tavan = 1, iyi = 0, sert = 0, isinma = 2, koptu = false;
 /** pil tasarrufunda tarayici kareyi 33 ms'ye sabitler; bu yavaslik degildir, cozunurluk dusurmek ise yaramaz. Bostaki kare araligindan anlasilir */
 let sinir = 25; { let a = 0; const l = [], say = z => { if (a) l.push(z - a); a = z; if (l.length < 13) requestAnimationFrame(say); else { const o = l.sort((x, y) => x - y)[6]; if (o > 30 && o < 36) sinir = 42; } }; requestAnimationFrame(say); }
 const G = podyum && garaj(c, YOL), secili = () => document.querySelector('input[name=motor]:checked')?.value || 'kurye125';
@@ -68,7 +68,7 @@ const kare = z => {
   }
   if (en !== etkin) {
     if (etkin) birak(etkin); etkin = en;
-    if (en) { tuval.classList.remove('acik'); en.yer.append(tuval); boyla(en); en.sil = true; if (!en.garaj) { const q = ilerle(en.r, vh); if (abs(q - en.p) > .2) en.p = q; } } else tuval.remove();
+    if (en) { tuval.classList.remove('acik'); en.yer.append(tuval); boyla(en); en.sil = true; isinma = 2; sayac = toplam = 0; if (!en.garaj) { const q = ilerle(en.r, vh); if (abs(q - en.p) > .2) en.p = q; } } else tuval.remove();
   }
   if (!en) { if (sonra) iste(); son = z; return; }
   const hedef = en.garaj ? kis((vh - en.r.top) / (vh + en.r.height)) : ilerle(en.r, vh), once = en.p, fark = hedef - en.p;
@@ -76,8 +76,14 @@ const kare = z => {
   // zaman, kaydirma durduktan sonra 4 saniyede yavaslayip durur
   const dur = (z - kipir) / 1000, canli = 1 - kis((dur - 2.5) / 1.5); en.t += dt * canli;
   if (en.garaj) { en.hiz *= exp(-dt * 3); if (!podyum.classList.contains('tut')) en.aci += en.hiz * dt; en.gel = min(1, en.gel + dt * 1.25); const g = 1 - (1 - en.gel) ** 3; en.don = en.aci + (en.p - .5) * 1.5 - (1 - g) * 2.6; en.y = (1 - g) * .22; }
-  // ekran karti yetismiyorsa cozunurlugu dusur
-  if (son) { toplam += min(z - son, 400); if (++sayac >= 24 || (sayac >= 8 && toplam > 640)) { const o = toplam / sayac; sayac = toplam = 0; if (o > 30 && o < 36 && olcek <= .5 && sinir < 42) { sinir = 42; olcek = 1; } else if (o > sinir && olcek > .5) olcek = max(.5, olcek * (o > 70 ? .6 : .84)); else if (o > 70 && ++yavas > 1) { kapat(en); return; } else if (o < 13 && olcek < 1 && !tel) olcek = min(1, olcek * 1.06); } } else sayac = toplam = 0;
+  // ekran karti yetismiyorsa cozunurlugu dusur, rahatlayinca geri yukselt; yetismedigi gorulen boy yeniden denenmez, sahne acilirkenki takilma sayilmaz
+  if (son) { toplam += min(z - son, 400); if (++sayac >= 24 || (sayac >= 8 && toplam > 640)) { const o = toplam / sayac; sayac = toplam = 0; 
+    if (o <= sinir) { isinma = yavas = 0; if (olcek < tavan && ++iyi > 3) { iyi = 0; olcek = min(tavan, olcek / .84); } }
+    else if (isinma > 0) isinma--;
+    else if (olcek > .5) { iyi = 0; olcek = max(.5, olcek * (o > 70 ? .6 : .84)); if (o < 70 || ++sert > 1) tavan = olcek; }
+    else if (o < 36 && o > 30 && sinir < 42) { sinir = 42; olcek = tavan = 1; }
+    else if (o > 70 && ++yavas > 1) { kapat(en); return; }
+  } } else sayac = toplam = 0;
   boyla(en); cizim(en); son = z;
   if (!tuval.classList.contains('acik')) { tuval.classList.add('acik'); if (en.garaj) podyum.classList.add('acik'); if (en.kopya) setTimeout(() => etkin === en && en.kopya.remove(), 400); }
   if (canli > 0 || abs(hedef - en.p) > 1e-4 || (en.garaj && (en.gel < 1 || abs(en.hiz) > .01)) || sonra) iste(); else { son = 0; }
