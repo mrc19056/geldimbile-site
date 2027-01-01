@@ -93,6 +93,30 @@
   const eski = secenek.find(g => g.value === hafiza.al());
   if (eski) { sec(eski); gorunur(eski); } else sec(secenek.find(g => g.checked) || secenek[0]);
 
+  // 3B yolculuk: yazilar burada acilir; sahneler (uc/akis.js) ilk dokunusta iner, acilmazsa resimleri kalir
+  if (document.documentElement.classList.contains('uc')) {
+    const kapak = $('.kapak'), pencereler = $$('.yolculuk').map(el => [el, $$('[data-an]', el).map(e => [e, ...e.dataset.an.split(' ').map(Number)])]);
+    let bekle = 0, basladi = false;
+    const goster = () => {
+      bekle = 0;
+      const vh = innerHeight;
+      for (const [el, ogeler] of pencereler) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > 2 * vh) continue;
+        const p = (vh * .32 - r.top) / (r.height - vh * .5);
+        for (const [e, a, b] of ogeler) e.classList.toggle('gor', p >= a && (p <= b || b >= 1));
+      }
+      if (scrollY < kapak.offsetHeight) kapak.style.setProperty('--q', Math.min(1, scrollY / kapak.offsetHeight).toFixed(3));
+    };
+    const basla = () => { if (!basladi) { basladi = true; import('./uc/akis.js').catch(e => console.warn('3B acilmadi:', e)); } };
+    addEventListener('scroll', () => { basla(); bekle ||= requestAnimationFrame(goster); }, { passive: true });
+    addEventListener('resize', () => { bekle ||= requestAnimationFrame(goster); });
+    for (const o of ['pointerdown', 'touchstart', 'keydown', 'wheel']) addEventListener(o, basla, { once: true, passive: true });
+    $('.siparis .kaydir').removeAttribute('tabindex');
+    if (scrollY > 40) basla();
+    goster();
+  }
+
   // Takip cubugu: sayfa ilerledikce kurye yaklasir, kapida durur
   const takip = $('#takip'), kurye = $('#korna'), metre = $('#metre'), ust = $('#metre-ust'), kapi = $('#indir');
   let onceki = scrollY, sirada = 0;
