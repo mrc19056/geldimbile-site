@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Geldim Bile blogu</title>
+  <link>https://geldimbile.com/blog/</link>
+  <atom:link href="https://geldimbile.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Geldim Bile rehberleri: ilk gün, 16 motorun hız tablosu, paket taşıma, Türkiye haritaları, yükseltme sırası ve internetsiz oyun.</description>
+  <language>tr</language>
+  <lastBuildDate>Fri, 01 Jan 2027 06:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Moto kurye oyunu nasıl oynanır? İlk gün rehberi</title>
+    <link>https://geldimbile.com/blog/moto-kurye-oyunu-nasil-oynanir/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/moto-kurye-oyunu-nasil-oynanir/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>Başlangıç</category>
+    <description>Geldim Bile'de ilk günün: teklif kartını okumak, paketi kapıdan almak, bahşişi kaçırmamak ve ilk parayı doğru yere harcamak.</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/ilk-gun.jpg" length="88486" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Geldim Bile'de en hızlı motor hangisi?</title>
+    <link>https://geldimbile.com/blog/geldim-bile-motorlari/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/geldim-bile-motorlari/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>Motorlar</category>
+    <description>En hızlı motor Hiper 1300, ama her işe o gitmez. 16 motorun fiyatı, hızı ve menzili tek tabloda; çorba, toprak yol ve uzun mesafe için öneriler.</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/motorlar.jpg" length="110526" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Çorbayı dökmeden teslim et: paket taşıma rehberi</title>
+    <link>https://geldimbile.com/blog/paket-tasima-rehberi/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/paket-tasima-rehberi/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>Paketler</category>
+    <description>Çorba ne zaman dökülür, dondurma ne zaman erir, baklavayı ne ezer? Geldim Bile'deki dokuz yemeğin ücreti, huyu ve sağlam teslim etmenin yolu.</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/paket.jpg" length="52163" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Türkiye haritalı motor oyunu: İstanbul'dan Mardin'e altı durak</title>
+    <link>https://geldimbile.com/blog/turkiye-haritali-motor-oyunu/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/turkiye-haritali-motor-oyunu/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>Haritalar</category>
+    <description>İstanbul, Kapadokya, Karadeniz, Mardin, Uludağ ve Adana. Geldim Bile'nin Türkiye haritalarında ne var, hangisinden başlamalı?</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/turkiye.jpg" length="71574" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Motor modifiye rehberi: parayı önce hangi yükseltmeye ver?</title>
+    <link>https://geldimbile.com/blog/motor-modifiye-rehberi/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/motor-modifiye-rehberi/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>Modifiye</category>
+    <description>Telefon, Motor, Paket Koruması, Yakıt Deposu, Fren. Geldim Bile'de beş yükseltmenin etkisi, fiyatı ve alma sırası; görünüm parçaları ve bakım.</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/modifiye.jpg" length="82099" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>İnternetsiz motor oyunu arayanlara: Geldim Bile çevrimdışı nasıl çalışır?</title>
+    <link>https://geldimbile.com/blog/internetsiz-motor-oyunu/</link>
+    <guid isPermaLink="true">https://geldimbile.com/blog/internetsiz-motor-oyunu/</guid>
+    <pubDate>Fri, 01 Jan 2027 06:00:00 +0000</pubDate>
+    <category>İnternetsiz oyun</category>
+    <description>Geldim Bile internetsiz oynanır ve reklamı yoktur. İnternet kesilince ne çalışır, ne bekler? Misafir ve hesaplı oyunun farkı tek tabloda.</description>
+    <enclosure url="https://geldimbile.com/blog/gorsel/internetsiz.jpg" length="38504" type="image/jpeg"/>
+  </item>
+</channel>
+</rss>
